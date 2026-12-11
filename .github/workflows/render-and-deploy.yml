@@ -6,6 +6,7 @@ name: Render and Deploy to GitHub Pages
 # docs/ is NEVER committed to main/master.
 
 on:
+  pull_request:
   push:
     branches:
       - main
@@ -37,8 +38,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run build:site
+      - run: npm run check:site
+
   # ── Build & Deploy ────────────────────────────────────────────────────────────
   build-and-deploy:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     # GitHub automatically generates a GITHUB_TOKEN for each workflow run.
     # This ephemeral token is scoped only to the current repository and expires
@@ -59,20 +73,13 @@ jobs:
       - name: Install dependencies 🔧
         run: npm install
 
-      # Collect external references — this also renders the specification and
-      # writes output to the path defined in specs.json (output_path, typically ./docs/).
-      # The render pipeline (prepare-spec-configuration.js) automatically copies
-      # snapshots/ → docs/versions/ so frozen snapshots are always included.
-      #
-      # GITHUB_API_TOKEN authenticates the GitHub API calls that resolve external
-      # term references (see .env.example). Without it the pipeline runs against the
-      # 60-requests-per-hour unauthenticated limit, which specs with external
-      # glossaries can exhaust. The ephemeral GITHUB_TOKEN is sufficient when the
-      # glossary repos are public and only read access is needed.
-      - name: Collect external references and render
-        env:
-          GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npm run collectExternalReferences
+      # Neither published document uses external term references. Render both
+      # documents and the landing page before replacing the Pages contents.
+      - name: Build versioned site
+        run: npm run build:site
+
+      - name: Check versioned site
+        run: npm run check:site
 
       # Preserve the CNAME file from gh-pages before deploying.
       # peaceiris/actions-gh-pages replaces the entire gh-pages branch with the

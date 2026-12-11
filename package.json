@@ -9,7 +9,9 @@
   },
   "scripts": {
     "edit": "node -e \"require('spec-up-t')()\"",
-    "render": "node --no-warnings -e \"require('spec-up-t/index.js')({ nowatch: true })\"",
+    "render": "node --no-warnings scripts/render-all.js",
+    "build:site": "npm run render && cp site/index.html docs/index.html",
+    "check:site": "node scripts/check-site.js",
     "dev": "node -e \"require('spec-up-t')({ dev: true })\"",
     "collectExternalReferences": "node --no-warnings -e \"require('spec-up-t/src/pipeline/references/collect-external-references.js').collectExternalReferences()\"",
     "topdf": "node -e \"require('spec-up-t/src/create-pdf.js')\"",

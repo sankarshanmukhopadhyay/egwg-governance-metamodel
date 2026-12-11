@@ -1,4 +1,4 @@
-# ToIP Governance Metamodel Specification DRAFT
+# ToIP Governance Metamodel Specification
 
 Version 1.0
 

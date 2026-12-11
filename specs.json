@@ -1,17 +1,15 @@
 {
   "specs": [
     {
-      "title": "Governance Framework Metamodel",
-      "description": "Create technical specifications in markdown. Based on the original Spec-Up, extended with Terminology tooling",
+      "title": "ToIP Governance Metamodel Specification v1.0",
+      "description": "Approved by the ToIP Foundation Steering Committee on 21 December 2021; editable transcription of the published PDF.",
       "author": "Trust over IP Foundation",
       "spec_directory": "./spec",
       "spec_terms_directory": "terms-definitions",
-      "output_path": "./docs",
+      "output_path": "./docs/published/v1.0/specification",
       "markdown_paths": [
-        "spec-head.md",
-        "terms-and-definitions-intro.md",
-        "example-markup-in-markdown.md",
-        "spec-body.md"
+        "published/v1.0/spec-head.md",
+        "published/v1.0/spec-body.md"
       ],
       "logo": "https://raw.githubusercontent.com/trustoverip/spec-up-t/refs/heads/master/src/install-from-boilerplate/boilerplate/static/logo.svg",
       "logo_link": "https://github.com/trustoverip/spec-up-t",
@@ -21,20 +19,31 @@
         "account": "trustoverip",
         "repo": "egwg-governance-metamodel"
       },
-      "external_specs": [
-        {
-          "external_spec": "ExtRef1",
-          "gh_page": "https://trustoverip.github.io/spec-up-t-demo-external-ref-1/",
-          "url": "https://github.com/trustoverip/spec-up-t-demo-external-ref-1"
-        },
-        {
-          "external_spec": "ExtRef2",
-          "gh_page": "https://trustoverip.github.io/spec-up-t-demo-external-ref-2/",
-          "url": "https://github.com/trustoverip/spec-up-t-demo-external-ref-2"
-        }
-      ],
+      "external_specs": [],
       "katex": false,
-      "anchor_symbol": "§"
+      "anchor_symbol": "\u00a7"
+    },
+    {
+      "title": "ToIP Governance Metamodel Specification Companion Guide v1.0",
+      "description": "Approved by the ToIP Foundation Steering Committee on 21 December 2021; editable transcription of the published PDF.",
+      "author": "Trust over IP Foundation",
+      "spec_directory": "./spec",
+      "spec_terms_directory": "terms-definitions",
+      "output_path": "./docs/published/v1.0/companion-guide",
+      "markdown_paths": [
+        "published/v1.0/companion-guide.md"
+      ],
+      "logo": "https://raw.githubusercontent.com/trustoverip/spec-up-t/refs/heads/master/src/install-from-boilerplate/boilerplate/static/logo.svg",
+      "logo_link": "https://github.com/trustoverip/spec-up-t",
+      "favicon": "https://raw.githubusercontent.com/trustoverip/spec-up-t/refs/heads/master/src/install-from-boilerplate/boilerplate/static/favicon.ico",
+      "source": {
+        "host": "github",
+        "account": "trustoverip",
+        "repo": "egwg-governance-metamodel"
+      },
+      "external_specs": [],
+      "katex": false,
+      "anchor_symbol": "\u00a7"
     }
   ]
 }
